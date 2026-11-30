@@ -506,6 +506,9 @@ def delete_application(id):
     return redirect(url_for("home"))
 
 
+# Initialize database tables
+create_table()
+
+
 if __name__ == "__main__":
-    create_table()
     app.run(debug=True)
