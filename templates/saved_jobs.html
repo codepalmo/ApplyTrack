@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ApplyTrack | Saved Jobs</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="logo">ApplyTrack<span>.</span></h2>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/">My Applications</a>
+            <a href="/">Interviews</a>
+            <a href="/saved-jobs" class="active">Saved Jobs</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/">Settings</a>
+            <a href="/">Help & Support</a>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Saved Jobs</h1>
+                <p>Keep track of opportunities you want to apply for.</p>
+            </div>
+
+            <div class="profile">P</div>
+        </header>
+
+        <section class="applications">
+
+            <div class="section-header">
+    <div>
+        <h2>Your Saved Opportunities</h2>
+        <p>Jobs you've bookmarked for later.</p>
+    </div>
+
+    <a href="/add-saved-job" class="add-btn">
+        + Save a Job
+    </a>
+</div>
+
+<div class="stat-card" style="margin-bottom: 25px; max-width: 280px;">
+    <p>Total Saved Jobs</p>
+    <h2>{{ total_saved }}</h2>
+    <span>Opportunities bookmarked</span>
+</div>
+
+            
+<!-- Search and Filter Saved Jobs -->
+
+<div class="search-container">
+
+    <form method="GET" action="/saved-jobs">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search company or job role..."
+            value="{{ search_query }}"
+        >
+
+        <select name="deadline_status" class="status-filter">
+
+            <option value="">All Deadlines</option>
+
+            <option value="upcoming"
+                {% if deadline_status == 'upcoming' %}selected{% endif %}>
+                Upcoming
+            </option>
+
+            <option value="today"
+                {% if deadline_status == 'today' %}selected{% endif %}>
+                Due Today
+            </option>
+
+            <option value="expired"
+                {% if deadline_status == 'expired' %}selected{% endif %}>
+                Expired
+            </option>
+
+            <option value="no_deadline"
+                {% if deadline_status == 'no_deadline' %}selected{% endif %}>
+                No Deadline
+            </option>
+
+        </select>
+
+        <button type="submit" class="search-btn">
+            Apply
+        </button>
+
+        <a href="/saved-jobs" class="clear-search">
+            Clear
+        </a>
+
+    </form>
+
+</div>
+
+<div class="table-container">
+
+<table class="saved-jobs-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Deadline</th>
+                            <th>Job Link</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for job in jobs %}
+
+                        <tr>
+                            <td>{{ job.company }}</td>
+                            <td>{{ job.role }}</td>
+<td>
+    {% if job.deadline %}
+
+        {{ job.deadline }}
+
+        {% if job.deadline < today %}
+            <span style="color: #e05252; font-weight: 600;">
+                Expired
+            </span>
+
+        {% elif job.deadline == today %}
+            <span style="color: #e09b35; font-weight: 600;">
+                Due Today
+            </span>
+
+        {% else %}
+            <span style="color: #36a477; font-weight: 600;">
+                Upcoming
+            </span>
+        {% endif %}
+
+    {% else %}
+        —
+    {% endif %}
+</td>
+                           <td>
+    {% if job.job_link %}
+        <a href="{{ job.job_link }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="add-btn">
+            Apply Now
+        </a>
+    {% else %}
+        —
+    {% endif %}
+</td>
+
+                            <td class="notes-cell">
+                                {{ job.notes or '—' }}
+                            </td>
+
+                            
+<td class="actions">
+
+    <a href="{{ url_for('edit_saved_job', id=job.id) }}"
+       class="edit-btn">
+        Edit
+    </a>
+
+    <form action="{{ url_for('delete_saved_job', id=job.id) }}"
+          method="POST"
+          onsubmit="return confirm('Delete this saved job?');">
+
+        <button type="submit" class="delete-btn">
+            Delete
+        </button>
+
+    </form>
+
+</td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6">
+                                No saved jobs yet. Click Save a Job to get started!
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

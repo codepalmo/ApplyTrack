@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ApplyTrack | Save a Job</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2 class="logo">ApplyTrack<span>.</span></h2>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/">My Applications</a>
+            <a href="/">Interviews</a>
+            <a href="/saved-jobs" class="active">Saved Jobs</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/">Settings</a>
+            <a href="/">Help & Support</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Save a Job</h1>
+                <p>Bookmark an opportunity to apply later.</p>
+            </div>
+
+            <div class="profile">P</div>
+        </header>
+
+        <section class="applications">
+
+            <div class="section-header">
+                <div>
+                    <h2>Job Details</h2>
+                    <p>Enter the details of the opportunity.</p>
+                </div>
+            </div>
+
+            <form action="/add-saved-job" method="POST" class="application-form">
+
+                <label>Company Name</label>
+                <input type="text" name="company" placeholder="e.g. Google" required>
+
+                <label>Job Role</label>
+                <input type="text" name="role" placeholder="e.g. Software Engineer Intern" required>
+
+                <label>Job Link</label>
+                <input type="url" name="job_link" placeholder="https://example.com/job">
+
+                <label>Application Deadline</label>
+                <input type="date" name="deadline">
+
+                <label>Notes</label>
+                <textarea name="notes" rows="4" placeholder="Add any details about this opportunity..."></textarea>
+
+                <button type="submit" class="add-btn">
+                    Save Job
+                </button>
+
+                <a href="/saved-jobs" class="clear-search">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

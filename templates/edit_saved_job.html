@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ApplyTrack | Edit Saved Job</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2 class="logo">ApplyTrack<span>.</span></h2>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/">My Applications</a>
+            <a href="/">Interviews</a>
+            <a href="/saved-jobs" class="active">Saved Jobs</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/">Settings</a>
+            <a href="/">Help & Support</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Edit Saved Job</h1>
+                <p>Update the details of your saved opportunity.</p>
+            </div>
+
+            <div class="profile">P</div>
+        </header>
+
+        <section class="applications">
+
+            <div class="section-header">
+                <div>
+                    <h2>Job Details</h2>
+                    <p>Make changes to this opportunity.</p>
+                </div>
+            </div>
+
+            <form action="{{ url_for('edit_saved_job', id=job.id) }}"
+                  method="POST"
+                  class="application-form">
+
+                <label>Company Name</label>
+                <input type="text" name="company"
+                       value="{{ job.company }}" required>
+
+                <label>Job Role</label>
+                <input type="text" name="role"
+                       value="{{ job.role }}" required>
+
+                <label>Job Link</label>
+                <input type="url" name="job_link"
+                       value="{{ job.job_link or '' }}">
+
+                <label>Application Deadline</label>
+                <input type="date" name="deadline"
+                       value="{{ job.deadline or '' }}">
+
+                <label>Notes</label>
+                <textarea name="notes" rows="4">{{ job.notes or '' }}</textarea>
+
+                <button type="submit" class="add-btn">
+                    Update Job
+                </button>
+
+                <a href="/saved-jobs" class="clear-search">
+                    Cancel
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

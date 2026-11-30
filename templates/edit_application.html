@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Application | ApplyTrack</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="form-page">
+
+    <div class="form-card">
+
+        <h1>Edit Application</h1>
+
+        <p class="form-description">
+            Update your job or internship application details.
+        </p>
+
+        <form method="POST">
+
+            <label>Company Name *</label>
+            <input
+                type="text"
+                name="company"
+                value="{{ application.company }}"
+                required
+            >
+
+            <label>Job Role *</label>
+            <input
+                type="text"
+                name="role"
+                value="{{ application.role }}"
+                required
+            >
+
+            <label>Date Applied *</label>
+            <input
+                type="date"
+                name="date_applied"
+                value="{{ application.date_applied }}"
+                required
+            >
+
+            <label>Application Status</label>
+            <select name="status" required>
+                <option value="Applied" {% if application.status == 'Applied' %}selected{% endif %}>Applied</option>
+                <option value="Shortlisted" {% if application.status == 'Shortlisted' %}selected{% endif %}>Shortlisted</option>
+                <option value="Interview" {% if application.status == 'Interview' %}selected{% endif %}>Interview</option>
+                <option value="Selected" {% if application.status == 'Selected' %}selected{% endif %}>Selected</option>
+                <option value="Rejected" {% if application.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+            </select>
+
+            <label>Interview Date</label>
+            <input
+                type="date"
+                name="interview_date"
+                value="{{ application.interview_date or '' }}"
+            >
+
+            <label>Additional Notes</label>
+            <textarea name="notes" rows="4" placeholder="Add your notes...">{{ application.notes or '' }}</textarea>
+
+            <button type="submit" class="add-btn save-btn">
+                Update Application
+            </button>
+
+            <a href="/" class="cancel-btn">Cancel and Go Back</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

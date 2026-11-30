@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Application | ApplyTrack</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="form-page">
+
+    <div class="form-card">
+
+        <h1>Add New Application</h1>
+
+        <p class="form-description">
+            Keep track of your job and internship applications.
+        </p>
+
+        <form method="POST">
+
+            <label>Company Name *</label>
+            <input type="text" name="company" placeholder="e.g. Google" required>
+
+            <label>Job Role *</label>
+            <input type="text" name="role" placeholder="e.g. Software Engineer Intern" required>
+
+            <label>Date Applied *</label>
+            <input type="date" name="date_applied" required>
+
+            <label>Application Status</label>
+            <select name="status" required>
+                <option value="Applied">Applied</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+            <label>Interview Date</label>
+            <input type="date" name="interview_date">
+
+            <label>Additional Notes</label>
+            <textarea name="notes" rows="4" placeholder="Add your notes..."></textarea>
+
+            <button type="submit" class="add-btn save-btn">
+                Save Application
+            </button>
+
+            <a href="/" class="cancel-btn">Cancel and Go Back</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ApplyTrack | Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">ApplyTrack<span>.</span></h2>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="/" class="active">Dashboard</a>
+            <a href="/">My Applications</a>
+            <a href="/">Interviews</a>
+            <a href="/saved-jobs">Saved Jobs</a>        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/">Settings</a>
+            <a href="/">Help & Support</a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your application overview.</p>
+            </div>
+
+            <div class="profile">P</div>
+                </header>
+
+
+        <!-- Search Applications -->
+
+       
+
+<!-- Search, Filter and Sort Applications -->
+
+<div class="search-container">
+
+    <form method="GET" action="/">
+
+        <!-- Search Bar -->
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by company or job role..."
+            value="{{ search_query }}"
+        >
+
+        <!-- Status Filter -->
+        <select name="status" class="status-filter">
+
+            <option value="">All Statuses</option>
+
+            <option value="Applied" {% if selected_status == 'Applied' %}selected{% endif %}>
+                Applied
+            </option>
+
+            <option value="Shortlisted" {% if selected_status == 'Shortlisted' %}selected{% endif %}>
+                Shortlisted
+            </option>
+
+            <option value="Interview" {% if selected_status == 'Interview' %}selected{% endif %}>
+                Interview
+            </option>
+
+            <option value="Selected" {% if selected_status == 'Selected' %}selected{% endif %}>
+                Selected
+            </option>
+
+            <option value="Rejected" {% if selected_status == 'Rejected' %}selected{% endif %}>
+                Rejected
+            </option>
+
+        </select>
+
+        <!-- Date Sorting -->
+        <select name="sort" class="status-filter">
+
+            <option value="newest" {% if sort_order == 'newest' %}selected{% endif %}>
+                Newest First
+            </option>
+
+            <option value="oldest" {% if sort_order == 'oldest' %}selected{% endif %}>
+                Oldest First
+            </option>
+
+        </select>
+
+        <!-- Apply Button -->
+        <button type="submit" class="search-btn">
+            Apply
+        </button>
+
+        <!-- Clear Button -->
+        <a href="/" class="clear-search">
+            Clear
+        </a>
+
+    </form>
+
+</div>
+
+
+
+        <!-- Statistics Cards -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Applications</p>
+                <h2>{{ total }}</h2>
+                <span>Applications submitted</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Shortlisted</p>
+                <h2>{{ shortlisted }}</h2>
+                <span>Companies shortlisted you</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Interviews</p>
+                <h2>{{ interviews }}</h2>
+                <span>Interviews scheduled</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Selected</p>
+                <h2>{{ selected }}</h2>
+                <span>Successful applications</span>
+            </div>
+
+        
+        </section>
+
+
+        <!-- Analytics Dashboard -->
+
+        <section class="analytics">
+
+            <div class="section-header">
+                <div>
+                    <h2>Application Analytics</h2>
+                    <p>Track your application progress visually.</p>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+
+                <!-- Doughnut Chart -->
+                <div class="chart-card">
+                    <h3>Application Status Distribution</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="chart-card">
+                    <h3>Application Overview</h3>
+                    <canvas id="overviewChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- Upcoming Interviews -->
+
+<section class="upcoming-interviews">
+
+    <div class="section-header">
+        <div>
+            <h2>Upcoming Interviews</h2>
+            <p>Keep track of your scheduled interviews.</p>
+        </div>
+    </div>
+
+    <div class="interview-list">
+
+        {% for interview in upcoming_interviews %}
+
+        <div class="interview-card">
+
+            <div>
+                <h3>{{ interview.company }}</h3>
+                <p>{{ interview.role }}</p>
+            </div>
+
+            
+<div class="interview-date">
+    <span>Interview Date</span>
+    <strong>{{ interview.interview_date }}</strong>
+
+    {% if interview.days_until == 0 %}
+        <p>Interview Today!</p>
+    {% elif interview.days_until == 1 %}
+        <p>Tomorrow</p>
+    {% else %}
+        <p>In {{ interview.days_until }} days</p>
+    {% endif %}
+</div>
+
+
+        </div>
+
+        {% else %}
+
+        <p class="no-interviews">
+            No upcoming interviews scheduled.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Upcoming Job Deadlines -->
+
+<section class="upcoming-interviews">
+
+    <div class="section-header">
+        <div>
+            <h2>Upcoming Job Deadlines</h2>
+            <p>Don't miss important application deadlines.</p>
+        </div>
+    </div>
+
+    <div class="interview-list">
+
+        {% for job in upcoming_deadlines %}
+
+        <div class="interview-card">
+
+            <div>
+                <h3>{{ job.company }}</h3>
+                <p>{{ job.role }}</p>
+            </div>
+
+            <div class="interview-date">
+                <span>Application Deadline</span>
+                <strong>{{ job.deadline }}</strong>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p class="no-interviews">
+            No upcoming job deadlines in the next 7 days.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+        <!-- Applications Table -->
+
+        <section class="applications">
+
+
+            <div class="section-header">
+
+                <div>
+                    <h2>My Applications</h2>
+                    <p>Keep track of your latest applications.</p>
+                </div>
+
+                <a href="/add" class="add-btn">
+                    + Add Application
+                </a>
+                <a href="{{ url_for('export_applications') }}" class="add-btn export-btn">
+    <i class="fas fa-download"></i> Export CSV
+</a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Role</th>
+                            <th>Date Applied</th>
+                            <th>Interview Date</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+                           
+                            <td>{{ application.company }}</td>
+
+                            <td>{{ application.role }}</td>
+
+                            <td>{{ application.date_applied }}</td>
+                            <td>
+                             {{ application.interview_date or 'Not scheduled' }}
+</td>
+
+                            <td>
+    <form action="{{ url_for('update_status', id=application.id) }}"
+          method="POST">
+
+        <select name="status" onchange="this.form.submit()"
+                class="status-select">
+
+            <option value="Applied"
+                {% if application.status == 'Applied' %}selected{% endif %}>
+                Applied
+            </option>
+
+            <option value="Shortlisted"
+                {% if application.status == 'Shortlisted' %}selected{% endif %}>
+                Shortlisted
+            </option>
+
+            <option value="Interview"
+                {% if application.status == 'Interview' %}selected{% endif %}>
+                Interview
+            </option>
+
+            <option value="Selected"
+                {% if application.status == 'Selected' %}selected{% endif %}>
+                Selected
+            </option>
+
+            <option value="Rejected"
+                {% if application.status == 'Rejected' %}selected{% endif %}>
+                Rejected
+            </option>
+
+        </select>
+    </form>
+</td>
+<td class="notes-cell">
+    {{ application.notes or '—' }}
+</td>
+                            <td class="actions">
+
+                                <a href="{{ url_for('edit_application', id=application.id) }}"
+                                   class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <form action="{{ url_for('delete_application', id=application.id) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Are you sure you want to delete this application?');">
+
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7">
+                                No applications yet. Click Add Application to get started!
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const statusCounts = {{ status_counts | tojson }};
+
+    const labels = Object.keys(statusCounts);
+    const values = Object.values(statusCounts);
+
+    // Doughnut Chart
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: [
+                    '#8b7be8',
+                    '#62b6cb',
+                    '#f4b860',
+                    '#65b891',
+                    '#e87979'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Bar Chart
+    new Chart(document.getElementById('overviewChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Applications',
+                data: values,
+                backgroundColor: '#8b7be8',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
