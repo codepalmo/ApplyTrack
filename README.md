@@ -1,30 +1,45 @@
-
 # ApplyTrack – Job & Internship Application Tracker
 
-ApplyTrack is a web-based application that helps students and job seekers organize and track their job and internship applications in one place.
+ApplyTrack is a web-based application designed to help students and job seekers manage their job and internship applications in one place. It provides an organized dashboard to track application progress, save job opportunities, monitor upcoming interviews, and stay updated on application deadlines.
 
-It provides a simple dashboard to manage applications, monitor progress, save interesting job opportunities, and keep track of upcoming interviews and application deadlines.
+## Live Demo
+
+[Open ApplyTrack](https://applytrack-bno1.onrender.com)
 
 ## Features
 
-- **Dashboard:** View application statistics and track overall progress.
-- **Application Management:** Add, edit, delete, and manage job or internship applications.
+- **Dashboard:** View application statistics and overall progress.
+- **Application Management:** Add, edit, delete, and manage job and internship applications.
 - **Search & Filter:** Search applications by company or role and filter by application status.
-- **Application Status Tracking:** Track statuses such as Applied, Shortlisted, Interview, and Selected.
-- **Interview Tracking:** Keep track of upcoming interviews with countdowns.
-- **Saved Jobs:** Save interesting job opportunities for later.
-- **Deadline Tracking:** Monitor upcoming job application deadlines.
-- **Analytics:** Visualize application statistics through charts.
+- **Status Tracking:** Track applications through Applied, Shortlisted, Interview, Rejected, and Selected statuses.
+- **Interview Tracking:** Monitor upcoming interviews with countdown reminders.
+- **Saved Jobs:** Save interesting job opportunities for future reference.
+- **Deadline Tracking:** Keep track of upcoming application deadlines.
+- **Analytics:** Visualize application statistics using interactive charts.
 - **CSV Export:** Export application records as a CSV file.
-- **Responsive Design:** Access the application on desktop and mobile devices.
+- **Responsive Design:** Use the application across desktop and mobile devices.
+
+## Application Screenshots
+
+### Dashboard
+![ApplyTrack Dashboard](screenshots/dashboard.png)
+
+### My Applications
+![My Applications](screenshots/applications.png)
+
+### Saved Jobs
+![Saved Jobs](screenshots/saved_jobs.png)
 
 ## Tech Stack
 
-- **Frontend:** HTML, CSS, JavaScript
-- **Backend:** Python, Flask
-- **Database:** SQLite
-- **Charts:** Chart.js
-- **Version Control:** Git & GitHub
+| Category | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, Flask |
+| Database | SQLite |
+| Data Visualization | Chart.js |
+| Version Control | Git, GitHub |
+| Deployment | Render |
 
 ## Project Structure
 
@@ -32,7 +47,6 @@ It provides a simple dashboard to manage applications, monitor progress, save in
 ApplyTrack/
 │
 ├── app.py
-├── applications.db
 ├── requirements.txt
 ├── .gitignore
 │
@@ -49,62 +63,67 @@ ApplyTrack/
     └── edit_saved_job.html
 ```
 
+The SQLite database is created automatically when the application runs.
+
 ## Installation & Setup
 
 1. Clone the repository:
 
-   ```bash
-   git clone https://github.com/codepalmo/ApplyTrack.git
-   ```
+```bash
+git clone https://github.com/codepalmo/ApplyTrack.git
+```
 
 2. Navigate to the project directory:
 
-   ```bash
-   cd ApplyTrack
-   ```
+```bash
+cd ApplyTrack
+```
 
 3. Create a virtual environment:
 
-   ```bash
-   python -m venv venv
-   ```
+```bash
+python -m venv venv
+```
 
 4. Activate the virtual environment:
 
-   **Windows:**
-   ```bash
-   venv\Scripts\activate
-   ```
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**macOS/Linux:**
+```bash
+source venv/bin/activate
+```
 
 5. Install dependencies:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+pip install -r requirements.txt
+```
 
 6. Run the application:
 
-   ```bash
-   python app.py
-   ```
+```bash
+python app.py
+```
 
 7. Open your browser and visit:
 
-   ```text
-   http://127.0.0.1:5000/
-   ```
+```text
+http://127.0.0.1:5000/
+```
 
 ## Future Improvements
 
-- User authentication
-- Cloud database integration
-- Email notifications for upcoming deadlines
+- User authentication and individual user accounts
+- Persistent cloud database integration
+- Email notifications for upcoming interviews and deadlines
 - Advanced application analytics
 
 ## Author
 
-**Chhering Palmo**
-
-B.Tech Computer Science Engineering Student
-
+**Chhering Palmo**  
+B.Tech Computer Science Engineering Student  
 [GitHub Profile](https://github.com/codepalmo)
